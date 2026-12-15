@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Athlete preferences and daily fitness targets stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Athlete display name shown in the profile header.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dailyStepGoal": {
+          "type": "number",
+          "description": "Target daily step count."
+        },
+        "dailyCalorieGoal": {
+          "type": "number",
+          "description": "Target active kilocalories per day."
+        },
+        "dailyWaterMlGoal": {
+          "type": "number",
+          "description": "Target daily hydration volume in milliliters."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Athlete body weight in kilograms for MET calorie estimation."
+        },
+        "preferredUnit": {
+          "type": "string",
+          "description": "Distance display unit preference.",
+          "enum": ["km", "mi"],
+          "maxLength": 4
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "dailyStepGoal",
+        "dailyCalorieGoal",
+        "dailyWaterMlGoal",
+        "weightKg",
+        "preferredUnit",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "Completed workout session synced from local IndexedDB storage to cloud Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Deterministic workout identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Workout session title.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "activityType": {
+          "type": "string",
+          "description": "Type of physical activity.",
+          "enum": ["run", "walk", "cycle", "trail"],
+          "maxLength": 16
+        },
+        "startedAtIso": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the workout started.",
+          "maxLength": 40
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Active workout duration in seconds."
+        },
+        "distanceMeters": {
+          "type": "number",
+          "description": "Total distance covered in meters."
+        },
+        "steps": {
+          "type": "number",
+          "description": "Total detected or cadence-estimated steps."
+        },
+        "calories": {
+          "type": "number",
+          "description": "Estimated active kilocalories burned."
+        },
+        "avgPaceSecPerKm": {
+          "type": "number",
+          "description": "Average pace in seconds per kilometer."
+        },
+        "elevationGainM": {
+          "type": "number",
+          "description": "Cumulative elevation gain in meters."
+        },
+        "avgHeartRate": {
+          "type": "number",
+          "description": "Average heart rate in beats per minute (0 if not paired)."
+        },
+        "waypointCount": {
+          "type": "number",
+          "description": "Number of GPS waypoints recorded locally in IndexedDB."
+        },
+        "routePolyline": {
+          "type": "string",
+          "description": "Compact encoded coordinate summary string for lightweight cloud sync.",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "description": "Terminal workflow status of the synced workout.",
+          "enum": ["completed"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workout was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workout was updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "activityType",
+        "startedAtIso",
+        "durationSec",
+        "distanceMeters",
+        "steps",
+        "calories",
+        "avgPaceSecPerKm",
+        "elevationGainM",
+        "avgHeartRate",
+        "waypointCount",
+        "routePolyline",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Per-day aggregated steps, calories, active minutes, and hydration intake.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date key in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 12,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "steps": {
+          "type": "number",
+          "description": "Total steps logged on this calendar date."
+        },
+        "calories": {
+          "type": "number",
+          "description": "Total active calories logged on this calendar date."
+        },
+        "activeMinutes": {
+          "type": "number",
+          "description": "Total active workout minutes on this calendar date."
+        },
+        "waterMl": {
+          "type": "number",
+          "description": "Total hydration intake in milliliters."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily log was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the daily log was updated."
+        }
+      },
+      "required": [
+        "dateKey",
+        "ownerId",
+        "steps",
+        "calories",
+        "activeMinutes",
+        "waterMl",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-scoped athlete profile and daily goal settings."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": {
+        "$ref": "#/entities/Workout"
+      },
+      "description": "Owner-scoped synced workout sessions."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": {
+        "$ref": "#/entities/DailyLog"
+      },
+      "description": "Owner-scoped daily activity and hydration summaries."
+    }
+  }
+}

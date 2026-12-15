@@ -1,0 +1,6 @@
+{
+  "name": "StridePulse",
+  "description": "Offline-first mobile fitness and outdoor activity tracker with live GPS, accelerometer step detection, IndexedDB persistence, and Firebase cloud sync.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
